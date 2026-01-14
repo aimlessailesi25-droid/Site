@@ -1,0 +1,40 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #333; padding: 10px; text-align: left; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h2>Gizli Kullanıcı Kayıtları</h2>
+    <table id="logTable">
+        <thead>
+            <tr>
+                <th>İsim</th>
+                <th>Girilen Yaş</th>
+                <th>Tarih</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        const logs = JSON.parse(localStorage.getItem('userLogs') || '[]');
+        const tbody = document.querySelector('#logTable tbody');
+        
+        logs.reverse().forEach(log => {
+            const row = `<tr>
+                <td>${log.name}</td>
+                <td>${log.age}</td>
+                <td>${log.date}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Giriş Paneli</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 100px; background: #f0f2f5; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 300px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        #ageSection { display: none; margin-top: 20px; border-top: 1px solid #eee; }
+        #timer { color: red; font-weight: bold; font-size: 0.9em; }
+        #errorMsg { color: #d9534f; font-size: 0.8em; display: none; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h3>Giriş Yap</h3>
+    <input type="text" id="nameInput" placeholder="Adınızı giriniz">
+    <button id="nextBtn" onclick="showAgeSection()">Onayla</button>
+
+    <div id="ageSection">
+        <p id="timer">Kalan Süre: 01:30</p>
+        <input type="number" id="ageInput" placeholder="Yaşınızı giriniz">
+        <button onclick="submitData()">Gönder</button>
+        <p id="errorMsg">Yaş yanlış girildi! Lütfen süre dolduktan sonra tekrar giriniz.</p>
+    </div>
+</div>
+
+<script>
+    let timeLeft = 90;
+    let timerInterval;
+
+    function showAgeSection() {
+        const name = document.getElementById('nameInput').value;
+        if(name === "") return alert("Lütfen isim girin");
+        
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('ageSection').style.display = 'block';
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Kalan Süre: 0${mins}:${secs < 10 ? '0'+secs : secs}`;
+            
+            if(timeLeft <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById('timer').innerText = "Süre Doldu!";
+            }
+        }, 1000);
+    }
+
+    function submitData() {
+        const name = document.getElementById('nameInput').value;
+        const age = document.getElementById('ageInput').value;
+        
+        // Veriyi gizlice kaydet (Admin panelinde görmek için)
+        let entries = JSON.parse(localStorage.getItem('userLogs') || '[]');
+        entries.push({ name: name, age: age, date: new Date().toLocaleString() });
+        localStorage.setItem('userLogs', JSON.stringify(entries));
+
+        // Her zaman hata mesajını göster
+        document.getElementById('errorMsg').style.display = 'block';
+    }
+</script>
+</body>
+</html>
